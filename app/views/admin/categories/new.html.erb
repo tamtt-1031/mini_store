@@ -1,0 +1,10 @@
+<div class="max-w-2xl mx-auto space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold text-gray-900">New Category</h1>
+    <%= link_to "Back", admin_categories_path, class: "text-gray-600 hover:text-gray-900" %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow p-6">
+    <%= render 'form' %>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<footer class="bg-gray-900 text-white mt-12">
+  <div class="container mx-auto px-4 py-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- About -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Mini Store</h3>
+        <p class="text-gray-400 text-sm">Your trusted online shopping destination for quality products at great prices.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><%= link_to "Home", root_path, class: "text-gray-400 hover:text-white text-sm" %></li>
+          <li><%= link_to "All Products", products_path, class: "text-gray-400 hover:text-white text-sm" %></li>
+          <li><a href="#" class="text-gray-400 hover:text-white text-sm">About Us</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white text-sm">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Categories</h3>
+        <ul class="space-y-2">
+          <% Category.order(:name).limit(5).each do |category| %>
+            <li><%= link_to category.name, category_path(category.slug), class: "text-gray-400 hover:text-white text-sm" %></li>
+          <% end %>
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Customer Service</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="text-gray-400 hover:text-white text-sm">Shipping Info</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white text-sm">Returns</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white text-sm">FAQ</a></li>
+          <li><a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 mt-8 pt-6 text-center">
+      <p class="text-gray-400 text-sm">&copy; <%= Time.current.year %> Mini Store. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

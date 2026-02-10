@@ -1,0 +1,85 @@
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between py-4">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <%= link_to root_path, class: "flex items-center" do %>
+          <svg class="w-8 h-8 text-blue-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+          <span class="text-2xl font-bold text-gray-900">Mini Store</span>
+        <% end %>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-6">
+        <%= link_to "Home", root_path, class: "text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200" %>
+        <%= link_to "All Products", products_path, class: "text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200" %>
+        
+        <!-- Categories Dropdown -->
+        <div class="relative group">
+          <button class="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200 flex items-center">
+            Categories
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <div class="py-1">
+              <% Category.order(:name).limit(10).each do |category| %>
+                <%= link_to category.name, category_path(category.slug), class: "block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Cart Icon -->
+      <div class="flex items-center space-x-4">
+        <%= link_to cart_path, class: "relative" do %>
+          <svg class="w-6 h-6 text-gray-700 hover:text-blue-600 transition-colors duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          <% cart_count = (session[:cart] || {}).values.sum %>
+          <% if cart_count > 0 %>
+            <span class="absolute -top-2 -right-2 bg-blue-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center"><%= cart_count %></span>
+          <% end %>
+        <% end %>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="md:hidden text-gray-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+      <nav class="flex flex-col space-y-2">
+        <%= link_to "Home", root_path, class: "text-gray-700 hover:text-blue-600 font-medium py-2" %>
+        <%= link_to "All Products", products_path, class: "text-gray-700 hover:text-blue-600 font-medium py-2" %>
+        <div class="border-t pt-2">
+          <p class="text-sm font-semibold text-gray-600 mb-2">Categories</p>
+          <% Category.order(:name).limit(10).each do |category| %>
+            <%= link_to category.name, category_path(category.slug), class: "block text-gray-700 hover:text-blue-600 py-1 pl-4" %>
+          <% end %>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuButton && mobileMenu) {
+      mobileMenuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
